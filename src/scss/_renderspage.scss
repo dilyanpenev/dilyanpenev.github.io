@@ -129,10 +129,6 @@
             display: flex;
             align-items: center;
 
-            @media only screen and (min-device-width: 801px) {
-                height: 75vh;
-            }
-
             img {
                 max-height: 100%;
                 max-width: 100%;
