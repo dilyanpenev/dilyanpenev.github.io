@@ -1,118 +1,13 @@
-.about-page {
-    section {
-        min-height: 75vh;
-        padding: 3vh 5vw;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    .hero-section {
-        background-color: $dark-blue;
-        position: relative;
-        border-bottom-right-radius: 15vw;
-        @include sectionCrops($dark-blue, $white);
-
-        .hero-title {
-            color: $platinum;
-            font-family: $font-title;
-            text-align: center;
-
-            @media only screen and (min-device-width: 801px) {
-                letter-spacing: 2em;
-            }
-
-            h3 {
-                margin: 0;
-                font-size: 10vh;
-            }
-        }
-
-        .hero-wrapper {
-            margin: 4vh 0;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            flex-wrap: wrap;
-
-            @media only screen and (min-device-width: 801px) {
-                margin: 7vh 0;
-            }
-
-            .hero-image {
-                height: 35vh;
-                margin: 2.5vh 0;
-
-                img {
-                    max-height: 100%;
-                    width: auto;
-                    border-radius: 100%;
-                }
-            }
-
-            .hero-intro {
-
-                @media only screen and (min-device-width: 801px) {
-                    flex-basis: 50%;
-                }
-
-                li {
-                    color: rgba($color: $platinum, $alpha: 0.65);
-                    font-family: $font-title;
-                    font-size: 4vh;
-                    font-weight: 600;
-                    margin: 2vh 0;
-                    padding-left: 2vw;
-                    line-height: 1.15;
-
-                    @media only screen and (min-device-width: 801px) {
-                        padding-left: 1vw;
-                    }
-
-                    &::marker {
-                        content: "▶";
-                        -webkit-animation: rotating 15s ease-in-out infinite;
-                        -moz-animation: rotating 15s ease-in-out infinite;
-                        -ms-animation: rotating 15s ease-in-out infinite;
-                        -o-animation: rotating 15s ease-in-out infinite;
-                        animation: rotating 15s ease-in-out infinite;
-                    }
-
-                    .emphasys {
-                        color: rgba($color: $platinum, $alpha: 1);
-                    }
-                }
-            }
-        }
-    }
-
-    .about-section {
-        align-items: center;
-        gap: 5vh;
-
-        .section-title {
-            color: $dark-blue;
-            font-family: $font-title;
-            text-align: center;
-            z-index: 100;
-
-            h4 {
-                margin: 0;
-                font-size: 6vh;
-
-                @media only screen and (min-device-width: 801px) {
-                    font-size: 7vh;
-                }
-            }
-
-            .link-animation {
-                transition: all 0.5s ease-in-out;
-                font-style: italic;
-
-                &:hover {
-                    color: $orange;
-                }
-            }
-        }
-    }
+.intro {
+    display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; align-items: center; padding: 4rem 0;
+    h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
+    p { color: $sage; margin-bottom: 2rem; }
+    img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 50% 50% 1rem 1rem; border: 6px solid $pine; }
 }
+.areas {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); border-top: 1px solid $moss;
+    a { padding: 1.5rem 1rem; color: $mist; &:hover { background: $pine; } }
+    h3 { color: $fern; }
+    p { color: $sage; margin: 0; }
+}
+@media (max-width: 40rem) { .intro { grid-template-columns: 1fr; padding: 2rem 0; } }

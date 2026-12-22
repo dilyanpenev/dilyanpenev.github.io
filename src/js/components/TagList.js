@@ -5,6 +5,7 @@ function TagList(props) {
             {props.tags.map(tag => {
                 return TagBox({
                     tagtext: tag,
+                    id: tag,
                 })
             })}
         </div>
@@ -13,7 +14,7 @@ function TagList(props) {
 
 function TagBox(props) {
     return (
-        <div className='tagbox'>
+        <div key={props.id} className='tagbox'>
             <h5>{props.tagtext}</h5>
         </div>
     );

@@ -1,12 +1,14 @@
+import { useLanguage } from "../LanguageContext";
 import { Link } from "react-router-dom";
 import Navigation from "./Navigation";
 
 function Header(props) {
+    const { t } = useLanguage();
     return (
         <div className="header" >
             <Link to="/">
                 <div className="animation-wrapper title-wrapper">
-                    <h1><span className="text-platinum">D</span>ilyan <span className="text-platinum">P</span>enev</h1>
+                    <h1>{t('Dilyan Penev', 'Дилян Пенев')}</h1>
                 </div>
             </Link>
             <Navigation />

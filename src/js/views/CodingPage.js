@@ -1,22 +1,25 @@
+import { useLanguage } from "../LanguageContext";
 import { SectionData } from "../../assets/texts/coding_sections";
 import TagList from "../components/TagList"
 
 function CodingPage(props) {
+    const { t } = useLanguage();
 
     return (
         <div className="renders-page">
             <section className="hero-section">
                 <div className="hero-wrapper">
                     <h1 className="hero-title">
-                        Coding Projects
+                        {t('Coding Projects', 'Проекти по програмиране')}
                     </h1>
                 </div>
             </section>
             {SectionData.map(section => {
                 return CodingPageSection({
-                    key: section.id,
-                    title: section.title,
-                    description: section.description,
+                    id: section.id,
+                    title: t(section.title, section.title_bg || section.title),
+                    description: t(section.description, section.description_bg),
+                    more: t('View project', 'Към проекта'),
                     tags: section.tags,
                     image_path: section.image_paths[0],
                     website_link: section.website_link,
@@ -28,7 +31,7 @@ function CodingPage(props) {
 
 function CodingPageSection(props) {
     return (
-        <section key={props.key} className={`renders-page__section`}>
+        <section key={props.id} className={`renders-page__section`}>
             <div className="section-text">
                 <h2 className="section-text__title">{props.title}</h2>
                 <TagList tags={props.tags} />
@@ -36,7 +39,7 @@ function CodingPageSection(props) {
                 <div className="section-text__more">
                     <a href={props.website_link} target="_blank" rel="noreferrer">
                         <div className="more-button">
-                            <i className="icon fa fa-arrow-right" style={{ opacity: 0 }}></i>More info <span className="more-button__extra"><i className="icon fa fa-arrow-right"></i></span>
+                            {props.more}
                         </div>
                     </a>
                 </div>

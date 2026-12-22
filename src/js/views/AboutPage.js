@@ -1,35 +1,24 @@
+import { useLanguage } from "../LanguageContext";
 import { Link } from "react-router-dom";
 import FlipButton from "../components/FlipButton";
 
 function AboutPage(props) {
+    const { t } = useLanguage();
 
     return (
         <div className="about-page">
-            <section className="hero-section">
-                <div className="hero-title">
-                    <h3>About Me...</h3>
+            <section className="intro">
+                <div>
+                    <h2>{t('I build web and mobile apps, from first idea to release.', 'Създавам уеб и мобилни приложения – от идеята до публикуването.')}</h2>
+                    <p>{t('Full-stack developer based in Bulgaria and Computer Science graduate from the University of Manchester.', 'Full-stack разработчик от България, завършил компютърни науки в Университета в Манчестър.')}</p>
+                    <FlipButton title={t('Get in touch', 'Свържете се с мен')} link="mailto:dilyandpenev@gmail.com" />
                 </div>
-                <div className="hero-wrapper">
-                    <div className="hero-image">
-                        <img src={"/images/about/me.jpeg"} alt={"me"} />
-                    </div>
-                    <div className="hero-intro">
-                        <ul>
-                            <li>Based in <span className="emphasys">Bulgaria</span></li>
-                            <li><span className="emphasys">Computer Science graduate</span> from the University of Manchester</li>
-                            <li>Experience as a <span className="emphasys">Full-stack Developer</span> in web development</li>
-                        </ul>
-                    </div>
-                </div>
+                <img src="/images/about/pa4ki.jpeg" alt="Dilyan Penev" />
             </section>
-            <section className="about-section">
-                <div className="section-title">
-                    <h4>Check out my <span className="link-animation"><Link to="/coding">coding</Link></span>, <span className="link-animation"><Link to="/renders">rendering</Link></span> and <span className="link-animation"><a href="https://public.tableau.com/app/profile/dilyan.penev" target="_blank" rel="noreferrer">data visualisation</a></span> projects</h4>
-                </div>
-                <div className="section-title">
-                    <h4>or</h4>
-                </div>
-                <FlipButton title="Get in touch" link="mailto:dilyanpenev@gmail.com" />
+            <section className="areas">
+                <Link to="/coding"><h3>{t('Coding', 'Програмиране')}</h3><p>{t('Mobile and web apps, games and tools.', 'Мобилни и уеб приложения, игри и инструменти.')}</p></Link>
+                {/* <Link to="/renders"><h3>{t('Renders', 'Рендери')}</h3><p>{t('Furniture and objects modelled in Blender.', 'Мебели и предмети, моделирани в Blender.')}</p></Link>
+                <a href="https://public.tableau.com/app/profile/dilyan.penev" target="_blank" rel="noreferrer"><h3>{t('Data visualisation', 'Визуализация на данни')}</h3><p>{t('Dashboards on Tableau Public.', 'Табла в Tableau Public.')}</p></a> */}
             </section>
         </div>
     );
